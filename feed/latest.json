@@ -1,9 +1,10 @@
 {
-  "version": "1.3.8",
-  "url": "https://raw.githubusercontent.com/muleimm/h-releases/main/feed/hope-1.3.8.zip",
-  "notes": "# Hope 1.3.8\n\nUpdates no longer run through the installer.\n\nHope now checks a signed feed at launch, downloads and verifies the payload,\nand stages it. Nothing is swapped until you press **Restart & install**: the\nnew files then replace the old ones before Hope's window exists, and the old\ncopies are kept until the new build has started and confirmed itself.\n\nThat removes the two things that used to break updates: nothing races a running\nprogram for its own files, and no installer exit code has to be guessed at.\n\n- Checksums on the archive and on every file, verified before anything moves.\n- Both manifests are signed; an unsigned or foreign-signed feed is refused.\n- Files held by another process defer to the next restart instead of aborting\n  the update.\n- Progress and the result are shown in Hope itself.\n- The installer is still used for a first install.\n\n## Fixed since 1.3.7\n\n- An update is now offered once, not relaunched twice.\n- The update check runs at launch even when the session is restored.\n\n## Still open\n\n- Nothing rolls back automatically; a bad build is followed by a new release.\n- Forced updates are labelled but not enforced.",
+  "version": "1.3.9",
+  "url": "https://raw.githubusercontent.com/muleimm/h-releases/main/feed/hope-1.3.9.zip",
+  "notes": "# Hope 1.3.9\n\nSmaller than 1.3.8 and mostly about the upgrade path into it.\n\n- The feed now carries `minHope`, the oldest build that can still apply an update\n  itself. A build below it is treated as a required update, so Later is hidden\n  and the card sends you at the installer rather than failing quietly.\n- `install.ps1` detects a build below 1.3.8 and switches to a close-first\n  install, because those builds have no applier and would otherwise queue every\n  injected DLL for the next boot.\n\n## Fixed since 1.3.8\n\nNothing in the running app. 1.3.9 exists so there is a real target to update a\n1.3.8 install to.\n\n## Still open\n\n- Nothing rolls back automatically; a bad build is followed by a new release.\n- Forced updates are labelled but not enforced.\n\n## Upgrading from 1.3.6 or 1.3.7\n\nThose builds have no applier, so an in-app update fails on locked files. Install\nthis release by hand once:\n\n1. Restart the PC, so queued file replaces are flushed.\n2. Do **not** start Hope after the restart - starting it pins the DLLs.\n3. Run `HopeSetup-1.3.9.exe` and finish it.\n\nFrom 1.3.8 onward the in-app update works and this is a one-off.",
   "kid": "10ef0bdc",
   "forced": false,
-  "published_at": "2026-11-29T05:14:20Z",
-  "zip": { "name": "hope-1.3.8.zip", "sha256": "55644a61768aa0d191925b9d71a617fc48577e24110e4031d543e84f0da6e019" }
+  "minHope": "1.3.8",
+  "published_at": "2026-11-29T06:09:57Z",
+  "zip": { "name": "hope-1.3.9.zip", "sha256": "95e0fc74f47e8bcc693699bb897bd2a53b0ac00b53a206edbb0aa91d4c972aac" }
 }
