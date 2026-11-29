@@ -1,11 +1,9 @@
 {
-    "version":  "1.3.8",
-    "forced":  false,
-    "zip":  {
-                "sha256":  "a6dccc26b7d1b8e187761597461199ea23d4094191d960ac26d49dfa5ac3f527",
-                "name":  "hope-1.3.8.zip"
-            },
-    "kid":  "10ef0bdc",
-    "url":  "https://raw.githubusercontent.com/muleimm/h-releases/main/feed/hope-1.3.8.zip",
-    "notes":  "Applier"
+  "version": "1.3.8",
+  "url": "https://raw.githubusercontent.com/muleimm/h-releases/main/feed/hope-1.3.8.zip",
+  "notes": "# Hope 1.3.8\n\nUpdates no longer run through the installer.\n\nHope now checks a signed feed at launch, downloads and verifies the payload,\nand stages it. Nothing is swapped until you press **Restart & install**: the\nnew files then replace the old ones before Hope's window exists, and the old\ncopies are kept until the new build has started and confirmed itself.\n\nThat removes the two things that used to break updates: nothing races a running\nprogram for its own files, and no installer exit code has to be guessed at.\n\n- Checksums on the archive and on every file, verified before anything moves.\n- Both manifests are signed; an unsigned or foreign-signed feed is refused.\n- Files held by another process defer to the next restart instead of aborting\n  the update.\n- Progress and the result are shown in Hope itself.\n- The installer is still used for a first install.\n\n## Fixed since 1.3.7\n\n- An update is now offered once, not relaunched twice.\n- The update check runs at launch even when the session is restored.\n\n## Still open\n\n- Nothing rolls back automatically; a bad build is followed by a new release.\n- Forced updates are labelled but not enforced.",
+  "kid": "10ef0bdc",
+  "forced": false,
+  "published_at": "2026-11-29T05:14:20Z",
+  "zip": { "name": "hope-1.3.8.zip", "sha256": "55644a61768aa0d191925b9d71a617fc48577e24110e4031d543e84f0da6e019" }
 }
